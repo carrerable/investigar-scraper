@@ -51,10 +51,9 @@ def test_buscar_videos():
         "order": "relevance",
         "maxResults": 15,
         "publishedAfter": "2025-02-19T21:20:00Z",
-        "key": "k",
     }
     assert sesion.llamadas[1][0] == BASE + "/videos"
-    assert sesion.llamadas[1][1] == {"part": "snippet,statistics", "id": "vid1,vid2", "key": "k"}
+    assert sesion.llamadas[1][1] == {"part": "snippet,statistics", "id": "vid1,vid2"}
     assert youtube.gastado_hoy() == 101
 
 
@@ -101,7 +100,6 @@ def test_descargar_hilo():
         "order": "relevance",
         "maxResults": 30,
         "textFormat": "plainText",
-        "key": "k",
     }
     assert [x["score"] for x in h["comentarios"]] == [30, 8]  # el de 0 likes se descarta
     assert h["comentarios"][0]["autor"] == "@u1"
@@ -121,3 +119,12 @@ def test_obtener_hilos():
 def test_obtener_hilos_salta_comentarios_desactivados():
     c, _ = cliente(Resp(200, cargar("yt_busqueda.json")), Resp(200, cargar("yt_videos.json")), Resp(403))
     assert youtube.obtener_hilos(c, "sqlite vs postgres", ["sqlite postgres"], 5, None, 2) == []
+
+
+def test_la_clave_va_en_cabecera_y_no_en_la_url():
+    c, sesion = cliente(Resp(200, cargar("yt_busqueda.json")), Resp(200, cargar("yt_videos.json")))
+    youtube.buscar_videos(c, ["x"], None)
+    for url, params, _ in sesion.llamadas:
+        assert "key=" not in url
+        assert "key" not in (params or {})
+    assert sesion.cabeceras == {"X-Goog-Api-Key": "k"}

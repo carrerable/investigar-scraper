@@ -46,7 +46,7 @@ def _get(cliente: Cliente, ruta: str, params: dict, coste: int) -> dict:
         raise RuntimeError("falta YOUTUBE_API_KEY en .env")
     sumar_gasto(coste)  # se anota antes de llamar: si falla, se cuenta de más, no de menos
     try:
-        return cliente.get_json(f"{BASE}{ruta}", {**params, "key": clave})
+        return cliente.get_json(f"{BASE}{ruta}", params, headers={"X-Goog-Api-Key": clave})
     except RuntimeError as e:
         if str(e) == "HTTP 403":
             raise RuntimeError("HTTP 403 (cuota agotada, comentarios desactivados o clave sin permiso)") from e

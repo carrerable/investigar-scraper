@@ -13,6 +13,7 @@ class Sesion:
         self.llamadas = []
         self.headers = {}
 
-    def get(self, url, params=None, timeout=None):
+    def get(self, url, params=None, timeout=None, headers=None):
         self.llamadas.append((url, params, timeout))
+        self.cabeceras = headers
         return self.respuestas.pop(0)

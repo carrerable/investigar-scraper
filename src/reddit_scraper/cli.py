@@ -5,11 +5,14 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import sys
 import time
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
+
+import requests
 
 from reddit_scraper import almacen, hackernews, reddit, stackexchange, youtube
 
@@ -121,8 +124,17 @@ def _hilos_reddit(args, cliente, modo: dict, subs: list[str], claves: list[str],
         try:
             hilos.append(reddit.descargar_hilo(cliente, u, args.min_score))
         except Exception as e:
-            motivos[str(e) or type(e).__name__] += 1
+            motivos[motivo_de(e)] += 1
     return hilos
+
+
+def motivo_de(e: Exception) -> str:
+    """Motivo corto y sin URLs: las excepciones de requests pueden llevar la URL (y claves en su query)."""
+    if isinstance(e, requests.RequestException):
+        codigo = getattr(getattr(e, "response", None), "status_code", None)
+        return f"{type(e).__name__} {codigo}" if codigo else type(e).__name__
+    texto = re.sub(r"\?[^\s]*", "", str(e))
+    return texto or type(e).__name__
 
 
 def main(argv=None) -> None:
@@ -178,7 +190,7 @@ def main(argv=None) -> None:
                 )
                 consultadas.add(f)
             except Exception as e:
-                motivos[f"{f}: {str(e) or type(e).__name__}"] += 1
+                motivos[f"{f}: {motivo_de(e)}"] += 1
     todos = previos + nuevos
     if nuevos:
         almacen.guardar_jsonl(todos, jsonl)

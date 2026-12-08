@@ -38,11 +38,11 @@ class Cliente:
             if falta > 0:
                 self.dormir(falta)
 
-    def get_json(self, url: str, params: dict | None = None) -> Any:
+    def get_json(self, url: str, params: dict | None = None, headers: dict | None = None) -> Any:
         reintentos = 0
         while True:
             self._esperar_ritmo()
-            resp = self.sesion.get(url, params=params, timeout=20)
+            resp = self.sesion.get(url, params=params, timeout=20, **({"headers": headers} if headers else {}))
             self._ultima = self.reloj()
             if resp.status_code in CODIGOS_REINTENTO and reintentos < MAX_REINTENTOS:
                 reintentos += 1
