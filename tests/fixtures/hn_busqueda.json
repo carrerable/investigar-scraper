@@ -1,0 +1,6 @@
+{"hits": [
+  {"objectID": "101", "title": "SQLite vs Postgres for small apps", "story_text": "<p>I&#x27;m choosing between <b>SQLite</b> and Postgres for a small app.", "points": 120, "num_comments": 4, "created_at_i": 1700000000, "author": "ana"},
+  {"objectID": "102", "title": "Unrelated cooking story", "story_text": null, "points": 900, "num_comments": 50, "created_at_i": 1700000100, "author": "bob"},
+  {"objectID": "103", "title": "SQLite vs Postgres in production", "story_text": null, "points": 30, "num_comments": 3, "created_at_i": 1700000200, "author": null},
+  {"objectID": "101", "title": "duplicado", "story_text": null, "points": 1, "num_comments": 9, "created_at_i": 1, "author": "x"}
+]}

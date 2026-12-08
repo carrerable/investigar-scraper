@@ -1,0 +1,6 @@
+{"items": [
+  {"answer_id": 901, "question_id": 11, "score": 25, "is_accepted": true, "body": "<p>Use SQLite. It needs no server.</p><pre><code>sqlite3 app.db</code></pre>", "owner": {"display_name": "ivan"}},
+  {"answer_id": 902, "question_id": 11, "score": 0, "is_accepted": false, "body": "<p>Low score answer dropped.</p>"},
+  {"answer_id": 903, "question_id": 11, "score": 7, "is_accepted": false, "body": "<p>PostgreSQL if you expect many writers.</p>", "owner": {"display_name": "julia"}},
+  {"answer_id": 904, "question_id": 13, "score": 3, "is_accepted": false, "body": "<p>SQLite serializes writers.</p>"}
+], "has_more": false}

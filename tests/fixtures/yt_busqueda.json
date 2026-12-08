@@ -1,0 +1,5 @@
+{"items": [
+  {"id": {"kind": "youtube#video", "videoId": "vid1"}},
+  {"id": {"kind": "youtube#video", "videoId": "vid2"}},
+  {"id": {"kind": "youtube#channel", "channelId": "chan1"}}
+]}

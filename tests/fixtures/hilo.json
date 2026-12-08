@@ -1,0 +1,21 @@
+{
+  "post": {"id": "abc123", "subreddit": "MechanicalKeyboards", "title": "Mejor teclado mecánico para programar",
+    "author": "usuario1", "score": 120, "num_comments": 6, "created_utc": 1700000000,
+    "selftext": "Busco un teclado mecánico cómodo para programar. **Presupuesto** bajo. https://ejemplo.com/x",
+    "permalink": "/r/MechanicalKeyboards/comments/abc123/mejor_teclado/", "over_18": true},
+  "comentarios": [
+    {"kind": "t1", "data": {"author": "ana", "score": 50, "depth": 0,
+      "body": "Yo uso un teclado con switches marrones para programar y es muy cómodo.",
+      "replies": {"kind": "Listing", "data": {"children": [
+        {"kind": "t1", "data": {"author": "carlos", "score": 20, "depth": 1,
+          "body": "Totalmente de acuerdo, los marrones son un buen punto medio para escribir código.", "replies": ""}}
+      ]}}}},
+    {"kind": "t1", "data": {"author": "pedro", "score": 10, "depth": 0,
+      "body": "> cita ignorada\nPrefiero los lineales por silenciosos y rápidos al teclear mucho.", "replies": ""}},
+    {"kind": "t1", "data": {"author": "[deleted]", "score": 5, "depth": 0, "body": "[deleted]", "replies": ""}},
+    {"kind": "t1", "data": {"author": "AutoModerator", "score": 3, "depth": 0,
+      "body": "Recuerda leer las reglas del subreddit antes de comentar aquí por favor.", "replies": ""}},
+    {"kind": "t1", "data": {"author": null, "score": 1, "depth": 0, "body": "Comentario con poco score que se descarta.", "replies": ""}},
+    {"kind": "more", "data": {"children": ["x1", "x2"], "count": 2}}
+  ]
+}

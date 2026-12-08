@@ -1,0 +1,9 @@
+{"id": 101, "type": "story", "children": [
+  {"id": 201, "type": "comment", "author": "carl", "text": "Use <i>SQLite</i> until you need more.<p>It is simple &amp; fast.", "children": [
+    {"id": 202, "type": "comment", "author": "dana", "text": "Agreed, WAL mode helps a lot with concurrent reads.", "children": []}
+  ]},
+  {"id": 203, "type": "comment", "author": null, "text": null, "children": [
+    {"id": 204, "type": "comment", "author": "erin", "text": "Postgres is better if you need many writers at once.", "children": []}
+  ]},
+  {"id": 205, "type": "comment", "author": "fran", "text": "Second top-level comment about backups and restores.", "children": []}
+]}
